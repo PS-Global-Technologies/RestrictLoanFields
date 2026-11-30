@@ -1,0 +1,42 @@
+importPackage(com.misys.liq.bm.desktopcore.main.cdt.customer);
+importPackage(com.sxsy.smtj.exceptions);
+importPackage(com.misys.liq.infrastructure.exceptions);
+importPackage(com.misys.liq);
+importPackage(com.misys.liq.infrastructure.bm.handlers);
+importPackage(com.misys.custom.controllerevents);
+
+/**
+ * $boilerplate$
+ * For Controller Events to Work Start LoanIQ with "-scriptedControllerEvents:Y"
+*/
+new Object() {
+ postOpenInitialization: function(controller) {
+ //verify the client logs for below message 
+com.misys.liq.LoanIQ.logError("Control is in postOpenInitialization..." + controller.getName() + "\n");
+
+var widgetRefNum1 = controller.getSubpartNamed("title");
+com.misys.liq.LoanIQ.logError("title in postOpenInitialization..." + widgetRefNum1.getClass().getName() + "\n");
+com.misys.liq.LoanIQ.logError("title in postOpenInitialization..." + widgetRefNum1.getClass().getSuperclass() + "\n");
+widgetRefNum1.protect();
+
+
+var widgetRefNum2 = controller.getSubpartNamed("comment");
+com.misys.liq.LoanIQ.logError("comment in postOpenInitialization..." + widgetRefNum2.getClass().getName() + "\n");
+com.misys.liq.LoanIQ.logError("comment in postOpenInitialization..." + widgetRefNum2.getClass().getSuperclass() + "\n");
+widgetRefNum2.protect();
+
+
+var widgetRefNum3 = controller.getSubpartNamed("deleteComment");
+com.misys.liq.LoanIQ.logError("deleteComment in postOpenInitialization..." + widgetRefNum3.getClass().getName() + "\n");
+com.misys.liq.LoanIQ.logError("deleteComment in postOpenInitialization..." + widgetRefNum3.getClass().getSuperclass() + "\n");
+widgetRefNum3.protect();
+
+var widgetRefNum4 = controller.getSubpartNamed("ok");
+com.misys.liq.LoanIQ.logError("ok in postOpenInitialization..." + widgetRefNum4.getClass().getName() + "\n");
+com.misys.liq.LoanIQ.logError("ok in postOpenInitialization..." + widgetRefNum4.getClass().getSuperclass() + "\n");
+widgetRefNum4.protect();
+}
+ ,preActionFilter: function(controller, actionName) {
+return "OK";
+ }
+ }
