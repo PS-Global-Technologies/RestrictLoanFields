@@ -14,116 +14,56 @@ new Object() {
  //verify the client logs for below message 
 com.misys.liq.LoanIQ.logError("Control is in postOpenInitialization..." + controller.getName() + "\n");
 
-var widgetRefNum1 = controller.getSubpartNamed("adminAgentName");
+var widgetRefNum1 = controller.getSubpartNamed("outstandingLenderSharesBasedOnAvailabilityIndicator");
 com.misys.liq.LoanIQ.logError("widgetcRefNum1 in postOpenInitialization..." + widgetRefNum1.getClass().getName() + "\n");
 com.misys.liq.LoanIQ.logError("widgetcRefNum1 in postOpenInitialization..." + widgetRefNum1.getClass().getSuperclass() + "\n");
 widgetRefNum1.protect();
-com.misys.liq.LoanIQ.logError("adminAgentName in postOpenInitialization is protected \n");
+com.misys.liq.LoanIQ.logError("outstandingLenderSharesBasedOnAvailabilityIndicator in postOpenInitialization is protected \n");
 
-var widgetRefNum2 = controller.getSubpartNamed("dealTeamAdministratorDescription");
-com.misys.liq.LoanIQ.logError("widgetcRefNum2 in postOpenInitialization..." + widgetRefNum2.getClass().getName() + "\n");
-com.misys.liq.LoanIQ.logError("widgetcRefNum2 in postOpenInitialization..." + widgetRefNum2.getClass().getSuperclass() + "\n");
+var widgetRefNum2 = controller.getSubpartNamed("evergreenMaturityExtensionDate");
+com.misys.liq.LoanIQ.logError("widgetRefNum2 in postOpenInitialization..." + widgetRefNum2.getClass().getName() + "\n");
+com.misys.liq.LoanIQ.logError("widgetRefNum2 in postOpenInitialization..." + widgetRefNum2.getClass().getSuperclass() + "\n");
 widgetRefNum2.protect();
-com.misys.liq.LoanIQ.logError("dealTeamAdministratorDescription in postOpenInitialization is protected \n");
+com.misys.liq.LoanIQ.logError("evergreenMaturityExtensionDate in postOpenInitialization is protected \n");
 
-
-
-
-var widgetRefNum3 = controller.getSubpartNamed("classificationDescription");
-com.misys.liq.LoanIQ.logError("widgetcRefNum3 in postOpenInitialization..." + widgetRefNum3.getClass().getName() + "\n");
-com.misys.liq.LoanIQ.logError("widgetcRefNum3 in postOpenInitialization..." + widgetRefNum3.getClass().getSuperclass() + "\n");
+var widgetRefNum3 = controller.getSubpartNamed("evergreenMaturityExtensionDaysAdvance");
+com.misys.liq.LoanIQ.logError("widgetRefNum3 in postOpenInitialization..." + widgetRefNum3.getClass().getName() + "\n");
+com.misys.liq.LoanIQ.logError("widgetRefNum3 in postOpenInitialization..." + widgetRefNum3.getClass().getSuperclass() + "\n");
 widgetRefNum3.protect();
-com.misys.liq.LoanIQ.logError("classificationDescription in postOpenInitialization is protected \n");
+com.misys.liq.LoanIQ.logError("evergreenMaturityExtensionDaysAdvance in postOpenInitialization is protected \n");
 
-
-var widgetRefNum4 = controller.getSubpartNamed("adminAgent");
+var widgetRefNum4 = controller.getSubpartNamed("evergreenExtensionCapDate");
 com.misys.liq.LoanIQ.logError("widgetRefNum4 in postOpenInitialization..." + widgetRefNum4.getClass().getName() + "\n");
 com.misys.liq.LoanIQ.logError("widgetRefNum4 in postOpenInitialization..." + widgetRefNum4.getClass().getSuperclass() + "\n");
 widgetRefNum4.protect();
-com.misys.liq.LoanIQ.logError("adminAgent in postOpenInitialization is protected \n");
+com.misys.liq.LoanIQ.logError("evergreenExtensionCapDate in postOpenInitialization is protected \n");
 
-var widgetRefNum5 = controller.getSubpartNamed("dealProjectedCloseDate");
+
+var widgetRefNum5 = controller.getSubpartNamed("evergreenExtensionFrequency");
 com.misys.liq.LoanIQ.logError("widgetRefNum5 in postOpenInitialization..." + widgetRefNum5.getClass().getName() + "\n");
 com.misys.liq.LoanIQ.logError("widgetRefNum5 in postOpenInitialization..." + widgetRefNum5.getClass().getSuperclass() + "\n");
 widgetRefNum5.protect();
-com.misys.liq.LoanIQ.logError("dealProjectedCloseDate in postOpenInitialization is protected \n");
+com.misys.liq.LoanIQ.logError("evergreenExtensionFrequency in postOpenInitialization is protected \n");
 
-var widgetRefNum6 = controller.getSubpartNamed("facilityAddCutoffDateField");
+
+var widgetRefNum6 = controller.getSubpartNamed("evergreenExtensionNoticeDaysAdvance");
 com.misys.liq.LoanIQ.logError("widgetRefNum6 in postOpenInitialization..." + widgetRefNum6.getClass().getName() + "\n");
 com.misys.liq.LoanIQ.logError("widgetRefNum6 in postOpenInitialization..." + widgetRefNum6.getClass().getSuperclass() + "\n");
 widgetRefNum6.protect();
-com.misys.liq.LoanIQ.logError("facilityAddCutoffDateField in postOpenInitialization is protected \n");
+com.misys.liq.LoanIQ.logError("evergreenExtensionNoticeDaysAdvance in postOpenInitialization is protected \n");
 
-var widgetRefNum7 = controller.getSubpartNamed("borrowers");
+var widgetRefNum7 = controller.getSubpartNamed("evergreenExtensionNoticeDate");
 com.misys.liq.LoanIQ.logError("widgetRefNum7 in postOpenInitialization..." + widgetRefNum7.getClass().getName() + "\n");
 com.misys.liq.LoanIQ.logError("widgetRefNum7 in postOpenInitialization..." + widgetRefNum7.getClass().getSuperclass() + "\n");
 widgetRefNum7.protect();
-com.misys.liq.LoanIQ.logError("borrowers in postOpenInitialization is protected \n");
+com.misys.liq.LoanIQ.logError("evergreenExtensionNoticeDate in postOpenInitialization is protected \n");
 
-var widgetRefNum8 = controller.getSubpartNamed("borrowers");
+
+var widgetRefNum8 = controller.getSubpartNamed("evergreenType");
 com.misys.liq.LoanIQ.logError("widgetRefNum8 in postOpenInitialization..." + widgetRefNum8.getClass().getName() + "\n");
 com.misys.liq.LoanIQ.logError("widgetRefNum8 in postOpenInitialization..." + widgetRefNum8.getClass().getSuperclass() + "\n");
 widgetRefNum8.protect();
-com.misys.liq.LoanIQ.logError("borrowers in postOpenInitialization is protected \n");
-
-
-var widgetRefNum9 = controller.getSubpartNamed("borrowerAdd");
-com.misys.liq.LoanIQ.logError("widgetRefNum9 in postOpenInitialization..." + widgetRefNum9.getClass().getName() + "\n");
-com.misys.liq.LoanIQ.logError("widgetRefNum9 in postOpenInitialization..." + widgetRefNum9.getClass().getSuperclass() + "\n");
-widgetRefNum9.protect();
-com.misys.liq.LoanIQ.logError("borrowerAdd in postOpenInitialization is protected \n");
-
-var widgetRefNum10 = controller.getSubpartNamed("borrowerDelete");
-com.misys.liq.LoanIQ.logError("widgetRefNum10 in postOpenInitialization..." + widgetRefNum10.getClass().getName() + "\n");
-com.misys.liq.LoanIQ.logError("widgetRefNum10 in postOpenInitialization..." + widgetRefNum10.getClass().getSuperclass() + "\n");
-widgetRefNum10.protect();
-com.misys.liq.LoanIQ.logError("borrowerDelete in postOpenInitialization is protected \n");
-
-
-var widgetRefNum11 = controller.getSubpartNamed("autoChangeToNonPerformingStatus");
-com.misys.liq.LoanIQ.logError("widgetRefNum11 in postOpenInitialization..." + widgetRefNum11.getClass().getName() + "\n");
-com.misys.liq.LoanIQ.logError("widgetRefNum11 in postOpenInitialization..." + widgetRefNum11.getClass().getSuperclass() + "\n");
-widgetRefNum11.protect();
-com.misys.liq.LoanIQ.logError("autoChangeToNonPerformingStatus in postOpenInitialization is protected \n");
-
-var widgetRefNum12 = controller.getSubpartNamed("includeInXMLBillIndicator");
-com.misys.liq.LoanIQ.logError("widgetRefNum12 in postOpenInitialization..." + widgetRefNum12.getClass().getName() + "\n");
-com.misys.liq.LoanIQ.logError("widgetRefNum12 in postOpenInitialization..." + widgetRefNum12.getClass().getSuperclass() + "\n");
-widgetRefNum12.protect();
-com.misys.liq.LoanIQ.logError("includeInXMLBillIndicator in postOpenInitialization is protected \n");
-
-var widgetRefNum13 = controller.getSubpartNamed("pastDueBasedOnBilled");
-com.misys.liq.LoanIQ.logError("widgetRefNum13 in postOpenInitialization..." + widgetRefNum13.getClass().getName() + "\n");
-com.misys.liq.LoanIQ.logError("widgetRefNum13 in postOpenInitialization..." + widgetRefNum13.getClass().getSuperclass() + "\n");
-widgetRefNum13.protect();
-com.misys.liq.LoanIQ.logError("pastDueBasedOnBilled in postOpenInitialization is protected \n");
-
-
-var widgetRefNum14 = controller.getSubpartNamed("penaltySpreadHistoryButton");
-com.misys.liq.LoanIQ.logError("widgetRefNum14 in postOpenInitialization..." + widgetRefNum14.getClass().getName() + "\n");
-com.misys.liq.LoanIQ.logError("widgetRefNum14 in postOpenInitialization..." + widgetRefNum14.getClass().getSuperclass() + "\n");
-widgetRefNum14.protect();
-com.misys.liq.LoanIQ.logError("penaltySpreadHistoryButton in postOpenInitialization is protected \n");
-
-
-var widgetRefNum15 = controller.getSubpartNamed("dealConsolidatedBillingIndicator");
-com.misys.liq.LoanIQ.logError("widgetRefNum15 in postOpenInitialization..." + widgetRefNum15.getClass().getName() + "\n");
-com.misys.liq.LoanIQ.logError("widgetRefNum15 in postOpenInitialization..." + widgetRefNum15.getClass().getSuperclass() + "\n");
-widgetRefNum15.protect();
-com.misys.liq.LoanIQ.logError("dealConsolidatedBillingIndicator in postOpenInitialization is protected \n");
-
-var widgetRefNum16 = controller.getSubpartNamed("dealReserveAdjustedRatesIndicator");
-com.misys.liq.LoanIQ.logError("widgetRefNum16 in postOpenInitialization..." + widgetRefNum16.getClass().getName() + "\n");
-com.misys.liq.LoanIQ.logError("widgetRefNum16 in postOpenInitialization..." + widgetRefNum16.getClass().getSuperclass() + "\n");
-widgetRefNum16.protect();
-com.misys.liq.LoanIQ.logError("dealReserveAdjustedRatesIndicator in postOpenInitialization is protected \n");
-
-var widgetRefNum17 = controller.getSubpartNamed("externalConsortiumDropDown");
-com.misys.liq.LoanIQ.logError("widgetRefNum17 in postOpenInitialization..." + widgetRefNum17.getClass().getName() + "\n");
-com.misys.liq.LoanIQ.logError("widgetRefNum17 in postOpenInitialization..." + widgetRefNum17.getClass().getSuperclass() + "\n");
-widgetRefNum17.protect();
-com.misys.liq.LoanIQ.logError("externalConsortiumDropDown in postOpenInitialization is protected \n");
-
+com.misys.liq.LoanIQ.logError("evergreenType in postOpenInitialization is protected \n");
 
 }
  ,preActionFilter: function(controller, actionName) {
