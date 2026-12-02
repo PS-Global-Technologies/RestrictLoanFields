@@ -13,6 +13,7 @@ import com.misys.liq.bm.desktopcore.main.cdt.LiqMNTextChangeItem;
 import com.misys.liq.bm.desktopcore.main.cdt.ObjectEvent;
 import com.misys.liq.bm.desktopcore.main.cdt.collater.LiqMNCollateralAccountChangeTransaction;
 import com.misys.liq.bm.desktopcore.main.cdt.collater.LiqMNCollateralGroupChangeTransaction;
+import com.misys.liq.bm.desktopcore.main.cdt.collater.LiqMNCollateralItemChangeTransaction;
 import com.misys.liq.bm.desktopcore.main.cdt.facility.Facility;
 import com.misys.liq.bm.main.facility.LiqMNFacilityChangeTransaction;
 import com.misys.liq.bm.main.goodies.LiqMNModelEnhancementRegistryEvent;
@@ -168,6 +169,85 @@ public class RestrictCollateralAccountFields implements LiqEventAction {
 						ExceptionUtility.throwException((Throwable) new LiqError(StringUtility.bindWith(
 								Messages.liqNlsExternalizedMessage("GIB Internal Validation: "
 										+ "Collateral Group Threshold is"
+										+ " restricted, Please use FCLS to do this event"),
+								new Object[0])));
+				}
+			}
+
+		}
+		
+		
+		else if (event.evoOwner() instanceof LiqMNCollateralItemChangeTransaction) {
+
+			LiqMNCollateralItemChangeTransaction colItemChangeTransaction = (LiqMNCollateralItemChangeTransaction) (event
+					.evoOwner());
+			List changeItemsList = colItemChangeTransaction.getChangeItems();
+
+			Iterator iter = changeItemsList.iterator();
+			while (iter.hasNext()) {
+				Object obj = iter.next();
+
+				if (obj instanceof LiqMNTextChangeItem) {
+
+					if (((LiqMNTextChangeItem) obj).dataType.equals("STR") && !((LiqMNTextChangeItem) obj).newTextValue
+							.equals(((LiqMNTextChangeItem) obj).previousTextValue))
+						ExceptionUtility.throwException((Throwable) new LiqError(StringUtility.bindWith(
+								Messages.liqNlsExternalizedMessage("GIB Internal Validation: "
+										+ "Collateral Item Name is"
+										+ " restricted, Please use FCLS to do this event"),
+								new Object[0])));
+				}
+
+				if (obj instanceof LiqMNIndicatorChangeItem) {
+
+					if (((LiqMNIndicatorChangeItem) obj).dataType.equals("GENCH")
+							&& !((LiqMNIndicatorChangeItem) obj).previousIndicatorValue
+									.equals(((LiqMNIndicatorChangeItem) obj).newIndicatorValue))
+						ExceptionUtility.throwException((Throwable) new LiqError(StringUtility.bindWith(
+								Messages.liqNlsExternalizedMessage("GIB Internal Validation: "
+										+ "Collateral Item Discount Rate  is restricted, Please use FCLS to do this event"),
+								new Object[0])));
+				}
+
+				if (obj instanceof LiqMNRateChangeItem) {
+
+					if (((LiqMNRateChangeItem) obj).dataType.equals("RATE") && !((LiqMNRateChangeItem) obj).newRateValue
+							.equals(((LiqMNRateChangeItem) obj).previousRateValue))
+						ExceptionUtility.throwException((Throwable) new LiqError(StringUtility.bindWith(
+								Messages.liqNlsExternalizedMessage("GIB Internal Validation: "
+										+ "Collateral Item Adavnced Rate  is restricted, Please use FCLS to do this event"),
+								new Object[0])));
+				}
+
+				if (obj instanceof LiqMNCodeChangeItem) {
+
+					if (((LiqMNCodeChangeItem) obj).dataType.equals("CODE")
+							&& !((LiqMNCodeChangeItem) obj).previousTextValue
+									.equals(((LiqMNCodeChangeItem) obj).newTextValue))
+						ExceptionUtility.throwException((Throwable) new LiqError(StringUtility.bindWith(
+								Messages.liqNlsExternalizedMessage("GIB Internal Validation: "
+										+ "Collateral Item Subtype is restricted, Please use FCLS to do this event"),
+								new Object[0])));
+				}
+
+				if (obj instanceof LiqMNDateChangeItem) {
+
+					if (((LiqMNDateChangeItem) obj).dataType.equals("DATE") && !((LiqMNDateChangeItem) obj)
+							.getPreviousDateValue().equals(((LiqMNDateChangeItem) obj).getNewDateValue()))
+						ExceptionUtility.throwException((Throwable) new LiqError(StringUtility.bindWith(
+
+								Messages.liqNlsExternalizedMessage("GIB Internal Validation: "
+										+ "Collateral Item Maturity Date is restricted, Please use FCLS to do this event"),
+								new Object[0])));
+				}
+				
+				if (obj instanceof LiqMNAmountChangeItem) {
+
+					if (((LiqMNAmountChangeItem) obj).dataType.equals("AMT") && !((LiqMNAmountChangeItem) obj).newAmountValue
+							.equals(((LiqMNAmountChangeItem) obj).previousAmountValue))
+						ExceptionUtility.throwException((Throwable) new LiqError(StringUtility.bindWith(
+								Messages.liqNlsExternalizedMessage("GIB Internal Validation: "
+										+ "Collateral Item Threshold is"
 										+ " restricted, Please use FCLS to do this event"),
 								new Object[0])));
 				}
