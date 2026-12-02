@@ -5,8 +5,7 @@ import java.util.List;
 
 import com.misys.liq.Messages;
 import com.misys.liq.bm.desktopcore.main.cdt.LiqMNCodeChangeItem;
-import com.misys.liq.bm.desktopcore.main.cdt.LiqMNCollectionChangeItem;
-import com.misys.liq.bm.desktopcore.main.cdt.LiqMNDateChangeItem;
+import com.misys.liq.bm.desktopcore.main.cdt.LiqMNIndicatorChangeItem;
 import com.misys.liq.bm.desktopcore.main.cdt.ObjectEvent;
 import com.misys.liq.bm.desktopcore.main.cdt.facility.Facility;
 import com.misys.liq.bm.main.facility.LiqMNFacilityChangeTransaction;
@@ -14,7 +13,6 @@ import com.misys.liq.bm.main.goodies.LiqMNModelEnhancementRegistryEvent;
 import com.misys.liq.bm.main.liqmaineventmanagementsubapp.LiqMNBusinessEventTrigger;
 import com.misys.liq.inf.LiqEventAction;
 import com.misys.liq.inf.LiqEventActionContext;
-import com.misys.liq.infrastructure.LiqDate;
 import com.misys.liq.infrastructure.exceptions.LiqError;
 import com.psg.liq.util.CommentComparator;
 import com.sxsy.smtj.exceptions.ExceptionUtility;
@@ -32,6 +30,29 @@ public class RestrictFacilityFields implements LiqEventAction {
 		if (event.evoOwner() instanceof LiqMNFacilityChangeTransaction) {
 			LiqMNFacilityChangeTransaction facChangeTransaction = (LiqMNFacilityChangeTransaction) (event.evoOwner());
 			List changeItemsList = facChangeTransaction.getChangeItems();
+
+			Iterator iter = changeItemsList.iterator();
+			while (iter.hasNext()) {
+				Object obj = iter.next();
+				
+					if ((obj instanceof LiqMNCodeChangeItem) && (((LiqMNCodeChangeItem) obj).getFieldCode().equals("FTYST") || ((LiqMNCodeChangeItem) obj).getFieldCode().equals("FTYPE")) ) {
+
+						ExceptionUtility.throwException((Throwable) new LiqError(StringUtility.bindWith(
+								Messages.liqNlsExternalizedMessage("GIB Internal Validation: "
+										+ "Facility Type/Subtype update is restricted, Please use FCLS to do this event"),
+								new Object[0])));
+
+					}
+					
+					if ((obj instanceof LiqMNCodeChangeItem) && (((LiqMNCodeChangeItem) obj).getFieldCode().equals("STBDT")) ) {
+
+						ExceptionUtility.throwException((Throwable) new LiqError(StringUtility.bindWith(
+								Messages.liqNlsExternalizedMessage("GIB Internal Validation: "
+										+ "Facility Stabilization Agent update is restricted, Please use FCLS to do this event"),
+								new Object[0])));
+
+					}
+			}
 
 			if (facChangeTransaction.getBorrowers().size() != facChangeTransaction.getOldBorrowers().size()) {
 
@@ -65,12 +86,12 @@ public class RestrictFacilityFields implements LiqEventAction {
 
 		} else if (event.evoOwner() instanceof Facility) {
 			Facility facObj = (Facility) (event.evoOwner());
-			
-			if(event.getEventType().equals("OLSBA"))
-			ExceptionUtility.throwException((Throwable) new LiqError(StringUtility.bindWith(
-					Messages.liqNlsExternalizedMessage("GIB Internal Validation: "
-							+ "Outstanding shares based on availability indicator change is restricted, Please use FCLS to do this event"),
-					new Object[0])));
+
+			if (event.getEventType().equals("OLSBA"))
+				ExceptionUtility.throwException((Throwable) new LiqError(StringUtility.bindWith(
+						Messages.liqNlsExternalizedMessage("GIB Internal Validation: "
+								+ "Outstanding shares based on availability indicator change is restricted, Please use FCLS to do this event"),
+						new Object[0])));
 
 		}
 
